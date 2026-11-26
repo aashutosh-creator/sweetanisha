@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सिर्फ तुम्हारे लिए... ✨❤️</title>
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #2b0f26, #120614 60%, #09030a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            position: relative;
+        }
+
+        /* Glowing ambient orbs in background */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            animation: floatOrb 8s infinite alternate ease-in-out;
+        }
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 42, 109, 0.35);
+            top: -50px;
+            left: -50px;
+        }
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: rgba(157, 78, 221, 0.3);
+            bottom: -80px;
+            right: -50px;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.1); }
+        }
+
+        /* Floating Hearts */
+        .heart-particle {
+            position: absolute;
+            bottom: -20px;
+            color: #ff4d6d;
+            opacity: 0.7;
+            animation: riseUp linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes riseUp {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            border-radius: 28px;
+            padding: 40px 28px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .icon-box {
+            font-size: 60px;
+            margin-bottom: 18px;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.6));
+            animation: heartbeat 1.6s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.12); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.18); }
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ff758f, #ffb3c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 14px;
+        }
+
+        p {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: #e0d7e5;
+            margin-bottom: 28px;
+            min-height: 60px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff2a6d, #ff5e8e);
+            color: white;
+            border: none;
+            padding: 13px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 42, 109, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 12px 30px rgba(255, 42, 109, 0.65);
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        #noBtn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #d8c8de;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: none;
+            transition: all 0.25s ease;
+        }
+
+        .tease-text {
+            font-size: 13px;
+            color: #ff8fa3;
+            margin-top: 15px;
+            height: 20px;
+            font-style: italic;
+        }
+
+        .final-badge {
+            display: inline-block;
+            background: rgba(255, 77, 109, 0.2);
+            border: 1px solid #ff4d6d;
+            color: #ffb3c1;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="glass-card">
+        <!-- Step 1: Intro -->
+        <div class="step active" id="step1">
+            <div class="icon-box">✨</div>
+            <h1>सुनो... एक मिनट रुको</h1>
+            <p>मैंने आज तुम्हारे लिए कुछ खास बनाया है। इसे पूरा देखना, क्योंकि इसमें मेरे दिल की एक छोटी सी बात छिपी है...</p>
+            <button class="btn" onclick="nextStep(2)">आगे देखो 👉</button>
+        </div>
+
+        <!-- Step 2: Build up -->
+        <div class="step" id="step2">
+            <div class="icon-box">💫</div>
+            <h1>पता नहीं क्यों...</h1>
+            <p>जब भी तुमसे बात होती है या तुम सामने होती हो, तो हर चीज़ अपने आप बेहतर लगने लगती है। तुम्हारी मुस्कान वाकई सबसे खास है।</p>
+            <button class="btn" onclick="nextStep(3)">एक और बात... 💌</button>
+        </div>
+
+        <!-- Step 3: The Proposal -->
+        <div class="step" id="step3">
+            <div class="icon-box">💖</div>
+            <h1>I Really Like You! ❤️</h1>
+            <p id="typewriterText"></p>
+            <div class="btn-container">
+                <button class="btn" id="yesBtn" onclick="celebrate()">हाँ, मैं भी! 😍</button>
+                <button class="btn" id="noBtn" onclick="handleNo()" onmouseover="handleNo()">नहीं 🙈</button>
+            </div>
+            <div class="tease-text" id="teaseText"></div>
+        </div>
+
+        <!-- Step 4: Celebration -->
+        <div class="step" id="step4">
+            <div class="icon-box">🥰🎉</div>
+            <h1>Yay! Best Day Ever! ❤️</h1>
+            <p>सच कहूँ तो मेरी धड़कनें तेज़ हो गई थीं! अब बस जल्दी से मिलो या मैसेज करो, मुझे तुम्हारी मुस्कान देखनी है। ✨</p>
+            <div class="final-badge">I Like You So Much 💖</div>
+        </div>
+    </div>
+
+    <script>
+        // Step Navigation
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + stepNumber).classList.add('active');
+
+            if (stepNumber === 3) {
+                startTypewriter();
+            }
+        }
+
+        // Typewriter Effect for Proposal
+        const proposalMessage = "काफी समय से यह बात दिल में थी... आज हिम्मत करके कह रहा हूँ। क्या तुम भी मुझे पसंद करती हो?";
+        let charIndex = 0;
+
+        function startTypewriter() {
+            const target = document.getElementById("typewriterText");
+            target.innerHTML = "";
+            charIndex = 0;
+            function type() {
+                if (charIndex < proposalMessage.length) {
+                    target.innerHTML += proposalMessage.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, 45);
+                }
+            }
+            type();
+        }
+
+        // Interactive 'No' Button Logic
+        const teaseMessages = [
+            "अरे! एक बार फिर से सोच लो 🥺",
+            "इतना भी भाव मत खाओ यार! 🙈",
+            "गलत बटन दब गया शायद, बाईं तरफ वाला दबाओ 😉",
+            "प्लीज मान जाओ ना! ❤️",
+            "अब तो 'हाँ' कहना ही पड़ेगा! 😂"
+        ];
+        let noCount = 0;
+        let yesScale = 1;
+
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const teaseText = document.getElementById('teaseText');
+
+            // Move button randomly within safe bounds
+            const x = (Math.random() - 0.5) * 160;
+            const y = (Math.random() - 0.5) * 120;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+            // Update funny message
+            teaseText.innerText = teaseMessages[noCount % teaseMessages.length];
+            noCount++;
+
+            // Make Yes button slightly bigger each time
+            yesScale += 0.12;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        // Celebration with Confetti
+        function celebrate() {
+            nextStep(4);
+            
+            // Fire confetti
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+
+            // Extra bursts
+            setTimeout(() => {
+                confetti({ particleCount: 70, angle: 60, spread: 55, origin: { x: 0 } });
+                confetti({ particleCount: 70, angle: 120, spread: 55, origin: { x: 1 } });
+            }, 400);
+        }
+
+        // Background Floating Hearts
+        function spawnHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            const icons = ['❤️', '💖', '✨', '💕'];
+            heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 16 + 12) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 7000);
+        }
+        setInterval(spawnHeart, 450);
+    </script>
+</body>
+</html>
